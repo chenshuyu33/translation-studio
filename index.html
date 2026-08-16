@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中英互译工作台 · Translation Studio v3.2 手机版</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="互译工作台">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>中英互译工作台 · Translation Studio v3.2</title>
 <style>
   :root{--bg:#0f172a;--bg2:#1e293b;--card:#1e293b;--card2:#273449;--fg:#e2e8f0;--mut:#94a3b8;--line:#334155;--acc:#38bdf8;--ok:#34d399;--err:#f87171;--warn:#fbbf24;}
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -60,10 +68,7 @@
   .dirbtn.on{background:var(--acc);color:#082f49;border-color:var(--acc);font-weight:700;}
 </style>
 <script>
-/* ============================================================
- * 考点词库数据 v1 —— 已内联到本文件（手机离线自包含版）
- * 原文件：考点词库数据.js（可单独更新后重新内联）
- * ============================================================ */
+/* 考点词库数据 v1 —— 已内联到本文件（手机离线自包含版，自动生成） */
 /* ============================================================
  * 考点词库数据 v1（实时更新层）
  * 说明：本文件独立于主页面，可直接替换/更新，页面点击「🔄 重新加载」即可生效。
@@ -431,6 +436,7 @@ window.GB_DATA = {
     {w:'inspire',pos:'v.',zh:'鼓舞；激发',family:[['inspiration','n.','灵感；鼓舞'],['inspired','adj.','受启发的'],['inspiring','adj.','鼓舞人心的']],syn:['motivate','encourage'],ant:['discourage'],col:['confidence'],ex:['His story inspires us to chase our dreams.']}
   ]
 };
+
 </script>
 </head>
 <body>
@@ -716,6 +722,7 @@ window.GB_DATA = {
     中英互译工作台 v3.2 · 配套：《考点词库数据.js》（实时更新层：出题思路+例题，可替换/导入/自行添加）<br>
     v3.2：作文生成器升级为「考试模式」——贴中文作文提示（题目+提纲）一键生成英文作文；v3.1：抽背+联网更新+佳句工作台。<br>
     蒸馏依据：2024–2026 高考全国卷话题趋势与四六级/专升本/雅思高频考点（公开考情资料）；规则引擎为"模板+词典"近似翻译，用于备考练习；正式文本请以人工/模型复核为准。
+    <span id="dlZip">📥 <a href="TranslationStudio_Mobile.zip">下载离线单文件版（解压即用，无需网络）</a></span>
   </footer>
 </div>
 
@@ -2247,8 +2254,9 @@ dvMyList();
 bankRender();
 gbAutoUpdate();
 if(typeof window!=='undefined') window.__TS={WORD_BANK:WORD_BANK, EXAM_SENTENCES:EXAM_SENTENCES, EC_PROVERBS:EC_PROVERBS, gbData:gbData, spellSuggest:spellSuggest, applyStyleEn:applyStyleEn, applyStyleZh:applyStyleZh, lev:lev, GOLDEN_SENTENCES:GOLDEN_SENTENCES, bankAll:bankAll, essayParsePrompt:essayParsePrompt, essayComposeRules:essayComposeRules, essayGen:essayGen, ESSAY_SPECS:ESSAY_SPECS, vividEnApply:vividEnApply, vividZhApply:vividZhApply, structureUpgrade:structureUpgrade, quizPool:quizPool, sentOptRun:sentOptRun};
-
-/* ============ v3.2 PWA：安装到桌面 + 离线缓存 ============ */
+</script>
+<script>
+/* ============ PWA：安装到桌面 + 离线缓存 ============ */
 (function(){
   var isHttp = location.protocol.indexOf('http') === 0;
   if(!isHttp){
@@ -2274,6 +2282,5 @@ if(typeof window!=='undefined') window.__TS={WORD_BANK:WORD_BANK, EXAM_SENTENCES
   window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; });
   if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){ btn.style.display = 'none'; }
 })();
-</script>
-</body>
+</script></body>
 </html>
