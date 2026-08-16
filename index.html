@@ -3,15 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#0f172a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="互译工作台">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<title>中英互译工作台 · Translation Studio v3.1 手机版</title>
+<title>中英互译工作台 · Translation Studio v3.2 手机版</title>
 <style>
   :root{--bg:#0f172a;--bg2:#1e293b;--card:#1e293b;--card2:#273449;--fg:#e2e8f0;--mut:#94a3b8;--line:#334155;--acc:#38bdf8;--ok:#34d399;--err:#f87171;--warn:#fbbf24;}
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -439,13 +431,12 @@ window.GB_DATA = {
     {w:'inspire',pos:'v.',zh:'鼓舞；激发',family:[['inspiration','n.','灵感；鼓舞'],['inspired','adj.','受启发的'],['inspiring','adj.','鼓舞人心的']],syn:['motivate','encourage'],ant:['discourage'],col:['confidence'],ex:['His story inspires us to chase our dreams.']}
   ]
 };
-
 </script>
 </head>
 <body>
 
 <header>
-  <h1>中英互译工作台 · Translation Studio v3.1</h1>
+  <h1>中英互译工作台 · Translation Studio v3.2</h1>
   <p>中↔英双向转译（贴合高考/四级/专升本/雅思考试语域）+ 实时更新考点词库（出题思路+例题）+ 词语衍生工作台（可自定义+纠错）。无 Key 可用。</p>
 </header>
 
@@ -662,7 +653,7 @@ window.GB_DATA = {
   <!-- ============ ⑥ 佳句工作台 ============ -->
   <section class="tab" id="tab-sents">
     <div class="card">
-      <h2>佳句工作台：输入句子 → 按历年考题风格自动优化 → 确认入库 → 抽背记忆 → 合成作文</h2>
+      <h2>佳句工作台：输入句子 → 按历年考题风格自动优化 → 确认入库 → 抽背记忆 → 按考试提示生成作文</h2>
       <div class="row">
         <input id="sentIn" placeholder="输入中文或英文句子，如：我认为阅读非常重要。" style="flex:3;min-width:300px">
         <select id="sentStyle" style="flex:1;min-width:160px">
@@ -702,29 +693,29 @@ window.GB_DATA = {
       <div id="bankList"></div>
     </div>
     <div class="card">
-      <h2>🧩 作文合成器（按话题调用佳句，一键成文）</h2>
+      <h2>🧩 作文生成器 · 考试模式（贴中文提示 → 一键生成英文作文）</h2>
+      <p class="mut">与真实考试一样：把试卷上的中文作文提示（题目 + 内容要求/提纲）整段贴进来，按该考试的字数与结构要求生成英文作文。无 Key 用内置规则引擎成文；配置 Key 后自动升级 LLM 成文。</p>
       <div class="row">
         <select id="essayType" style="flex:1;min-width:160px">
           <option value="cet4">四级（120-150 词）</option>
           <option value="gk">高考（100-120 词）</option>
           <option value="zjb">专升本（150-180 词）</option>
         </select>
-        <select id="essayTopic" style="flex:1;min-width:140px">
-          <option value="环保">话题：环保</option><option value="科技">科技</option><option value="教育">教育</option><option value="健康">健康</option><option value="文化">文化</option><option value="励志">励志</option><option value="学习">学习</option><option value="社会">社会</option>
-        </select>
-        <button class="btn" onclick="essayCompose()">🧩 合成作文</button>
+        <button class="btn" onclick="essayGen(false)">🧠 生成英文作文</button>
+        <button class="btn ghost" onclick="essayGen(true)">🔄 换一版</button>
         <button class="btn ghost" onclick="essayCheck()">🔍 机器纠错</button>
         <button class="btn ghost" onclick="copyEssay()">📋 复制全文</button>
       </div>
-      <textarea id="essayOut" class="out" style="min-height:200px;font-family:Consolas,monospace;margin-top:10px" placeholder="点击「合成作文」生成草稿，可手动修改。"></textarea>
+      <textarea id="essayPrompt" style="margin-top:10px" placeholder="粘贴中文作文提示（题目+要求），例如：&#10;Directions: 请以 “On Mobile Phones in Class” 为题写一篇短文，内容包括：&#10;1. 课堂上使用手机的现象&#10;2. 我的看法&#10;3. 结论"></textarea>
+      <textarea id="essayOut" class="out" style="min-height:200px;font-family:Consolas,monospace;margin-top:10px" placeholder="生成后的英文作文显示在这里，可手动修改。"></textarea>
       <div id="essayMsg" class="mut"></div>
     </div>
   </section>
 
   <footer>
-    中英互译工作台 v3.1 · 配套：《考点词库数据.js》（实时更新层：出题思路+例题，可替换/导入/自行添加）<br>
+    中英互译工作台 v3.2 · 配套：《考点词库数据.js》（实时更新层：出题思路+例题，可替换/导入/自行添加）<br>
+    v3.2：作文生成器升级为「考试模式」——贴中文作文提示（题目+提纲）一键生成英文作文；v3.1：抽背+联网更新+佳句工作台。<br>
     蒸馏依据：2024–2026 高考全国卷话题趋势与四六级/专升本/雅思高频考点（公开考情资料）；规则引擎为"模板+词典"近似翻译，用于备考练习；正式文本请以人工/模型复核为准。
-    <span id="dlZip">📥 <a href="TranslationStudio_Mobile.zip">下载离线单文件版（解压即用，无需网络）</a></span>
   </footer>
 </div>
 
@@ -742,12 +733,12 @@ const MT_DICT = {
   '很':'very','太':'too','也':'also','都':'all','只':'only','还':'still','还是':'still','已经':'already','就':'just','再':'again','一起':'together','非常':'very','不':'not','没':'not','没有':'not','和':'and','或者':'or','但是':'but','但':'but','所以':'so','因为':'because','如果':'if','然后':'then','吗':'?','呢':'?','这':'this','那':'that','这个':'this','那个':'that','这些':'these','那些':'those','一':'one','两':'two','二':'two','三':'three','四':'four','五':'five','六':'six','七':'seven','八':'eight','九':'nine','十':'ten','什么':'what','谁':'who','哪里':'where','为什么':'why','怎么':'how','什么时候':'when','多少':'how many','每个':'every','很多':'many','一些':'some','越来越':'more and more','星期一':'Monday','星期二':'Tuesday','星期三':'Wednesday','星期四':'Thursday','星期五':'Friday','星期六':'Saturday','星期日':'Sunday','星期天':'Sunday','了':'','过':'','的':'','地':'','得':'','个':'','随着':'as','发展':'develop','重视':'attach importance to','越来越':'increasingly','实现':'realize','梦想':'dream','奋斗':'strive','坚持':'persist','自信':'confident','勤奋':'diligent','自律':'self-disciplined','乐观':'optimistic','积极':'positive','消极':'negative','创新':'innovative','协作':'collaborate','沟通':'communicate','团队':'team','领导力':'leadership','责任':'responsibility','感恩':'grateful','珍惜':'cherish','平衡':'balance','压力':'pressure','缓解':'relieve','焦虑':'anxiety','幸福':'happiness','满足':'satisfaction'
 };
 const MT_EXTRA = {
-  '人工智能':'artificial intelligence','机器学习':'machine learning','大数据':'big data','数字化':'digitalization','平台':'platform','算法':'algorithm','虚拟现实':'virtual reality','自动化':'automation','科技发展':'technological development','环保':'environmental protection','污染':'pollution','气候变化':'climate change','全球变暖':'global warming','温室效应':'greenhouse effect','可持续':'sustainable','可再生能源':'renewable energy','节能减排':'energy conservation and emission reduction','垃圾分类':'waste sorting','绿色生活':'green lifestyle','非物质文化遗产':'intangible cultural heritage','传统文化':'traditional culture','弘扬':'carry forward','传承':'inherit','保护':'preserve','经典':'classic','青少年':'teenagers','心理健康':'mental health','身体素质':'physical fitness','全面发展':'all-round development','乡村振兴':'rural revitalization','脱贫攻坚':'poverty alleviation','共同富裕':'common prosperity','一带一路':'the Belt and Road','全球化':'globalization','文化交流':'cultural exchange','互鉴':'mutual learning','命运共同体':'a community with a shared future','在我们的生活中':'in our daily lives','越来越重要':'increasingly important','变得':'become','已经成为':'has become','因此':'therefore','此外':'furthermore','然而':'however','最终':'ultimately','显著':'significant','巨大':'tremendous'
+  '人工智能':'artificial intelligence','机器学习':'machine learning','大数据':'big data','数字化':'digitalization','平台':'platform','算法':'algorithm','虚拟现实':'virtual reality','自动化':'automation','科技发展':'technological development','环保':'environmental protection','污染':'pollution','气候变化':'climate change','全球变暖':'global warming','温室效应':'greenhouse effect','可持续':'sustainable','可再生能源':'renewable energy','节能减排':'energy conservation and emission reduction','垃圾分类':'waste sorting','绿色生活':'green lifestyle','非物质文化遗产':'intangible cultural heritage','传统文化':'traditional culture','弘扬':'carry forward','传承':'inherit','保护':'preserve','经典':'classic','青少年':'teenagers','心理健康':'mental health','身体素质':'physical fitness','全面发展':'all-round development','乡村振兴':'rural revitalization','脱贫攻坚':'poverty alleviation','共同富裕':'common prosperity','一带一路':'the Belt and Road','全球化':'globalization','文化交流':'cultural exchange','互鉴':'mutual learning','命运共同体':'a community with a shared future','在我们的生活中':'in our daily lives','越来越重要':'increasingly important','变得':'become','已经成为':'has become','因此':'therefore','此外':'furthermore','然而':'however','最终':'ultimately','显著':'significant','巨大':'tremendous','应该':'should','可以':'can','能够':'can','采取':'take','措施':'measure','有效':'effective','合理':'reasonable','安排':'arrange','好处':'benefit','坏处':'disadvantage','带来':'bring','避免':'avoid','充分利用':'make full use of','正确看待':'treat properly','支持':'support','反对':'oppose','现象':'phenomenon','普遍':'common','更加':'more','方便':'convenient','原因':'reason','出现':'appear','讨论':'discuss','家庭':'family','从自己做起':'start with ourselves','环境保护':'environmental protection','健康的生活方式':'a healthy lifestyle','体育锻炼':'physical exercise','阅读习惯':'reading habit','网购':'online shopping','低碳生活':'a low-carbon lifestyle','志愿服务':'volunteer service','一些有效的措施':'some effective measures','有效措施':'effective measures','很多好处':'many benefits','一些问题':'some problems','越来越常见':'increasingly common','主要原因':'main reasons','合理安排时间':'arrange our time reasonably'
 };
 Object.assign(MT_DICT, MT_EXTRA);
 const MT_KEYS = Object.keys(MT_DICT).sort((a,b)=>b.length-a.length);
-const MT_VERB_ZH = new Set(['喜欢','爱','去','来','看','阅读','读','买','吃','喝','做','说','告诉','想','认为','知道','得到','拿','见','遇到','学习','工作','玩','需要','想要','感觉','找到','给','有','是','开始','结束','帮助','问','回答','听','写','用','开','打开','关','关闭','坐','站','走','跑','笑','哭','等','希望','相信','决定','尝试','记得','忘记','明白','教','学','研究','睡','下雨','下雪','保护','发展','提高','增加','减少','改变','成为','实现','关注','重视','参加','鼓励','坚持','放弃','继续','停止','保持','生活','住','旅行','参观','等待','考虑','提出','解决','完成','成功','失败','努力','锻炼','照顾','期待','建议','奋斗','协作','沟通','缓解','珍惜','传承','弘扬']);
-const MT_ADJ_ZH = new Set(['好','坏','大','小','新','旧','快','慢','重要','有意思','有趣','漂亮','美丽','冷','热','暖和','凉爽','开心','高兴','难过','伤心','累','饿','贵','便宜','容易','难','忙','聪明','努力','健康','多','少','真','对','感动','兴奋','酸','甜','咸','苦','伟大','著名','流行','现代','传统','困难','危险','安全','有用','关键','巨大','迅速','缓慢','显著','自信','勤奋','自律','乐观','积极','消极','环保','可持续']);
+const MT_VERB_ZH = new Set(['喜欢','爱','去','来','看','阅读','读','买','吃','喝','做','说','告诉','想','认为','知道','得到','拿','见','遇到','学习','工作','玩','需要','想要','感觉','找到','给','有','是','开始','结束','帮助','问','回答','听','写','用','开','打开','关','关闭','坐','站','走','跑','笑','哭','等','希望','相信','决定','尝试','记得','忘记','明白','教','学','研究','睡','下雨','下雪','保护','发展','提高','增加','减少','改变','成为','实现','关注','重视','参加','鼓励','坚持','放弃','继续','停止','保持','生活','住','旅行','参观','等待','考虑','提出','解决','完成','成功','失败','努力','锻炼','照顾','期待','建议','奋斗','协作','沟通','缓解','珍惜','传承','弘扬','应该','可以','能够','采取','带来','避免','支持','反对','讨论','出现']);
+const MT_ADJ_ZH = new Set(['好','坏','大','小','新','旧','快','慢','重要','有意思','有趣','漂亮','美丽','冷','热','暖和','凉爽','开心','高兴','难过','伤心','累','饿','贵','便宜','容易','难','忙','聪明','努力','健康','多','少','真','对','感动','兴奋','酸','甜','咸','苦','伟大','著名','流行','现代','传统','困难','危险','安全','有用','关键','巨大','迅速','缓慢','显著','自信','勤奋','自律','乐观','积极','消极','可持续','越来越重要','越来越常见']);
 const MT_ADV_ZH = new Set(['很','太','也','都','只','还','还是','已经','就','再','一起','非常','不','没','没有','早','越来越']);
 const MT_PAST = {go:'went',come:'came',see:'saw',read:'read',buy:'bought',eat:'ate',drink:'drank',do:'did',make:'made',say:'said',tell:'told',think:'thought',know:'knew',get:'got',take:'took',meet:'met',watch:'watched',study:'studied',work:'worked',play:'played',like:'liked',love:'loved',want:'wanted',need:'needed',feel:'felt',find:'found',give:'gave',have:'had',be:'was',start:'started',finish:'finished',help:'helped',ask:'asked',answer:'answered',listen:'listened',write:'wrote',use:'used',open:'opened',sit:'sat',stand:'stood',walk:'walked',run:'ran',smile:'smiled',cry:'cried',wait:'waited',hope:'hoped',believe:'believed',decide:'decided',try:'tried',remember:'remembered',forget:'forgot',understand:'understood',teach:'taught',learn:'learned',research:'researched',sleep:'slept',rain:'rained',snow:'snowed','turn on':'turned on','turn off':'turned off',protect:'protected',develop:'developed',improve:'improved',increase:'increased',reduce:'reduced',change:'changed',become:'became',realize:'realized',attend:'attended',encourage:'encouraged',continue:'continued',stop:'stopped',keep:'kept',live:'lived',travel:'traveled',visit:'visited',wait:'waited',consider:'considered',solve:'solved',complete:'completed',succeed:'succeeded',fail:'failed',exercise:'exercised',care:'cared',suggest:'suggested'};
 function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
@@ -769,7 +760,7 @@ function mtBasic(zh, opts){
   if(opts.past) past=true; if(opts.fut) fut=true; if(opts.neg) neg=true; if(opts.quest) quest=true;
   let subj=null,verb=null; const obj=[],adj=[],adv=[];
   const isSubjPron=w=>['I','you','he','she','it','we','they'].indexOf(w)>=0;
-  const beOf=s=>s==='I'?'am':(s==='he'||s==='she'||s==='it'?'is':'are');
+  const beOf=s=>s==='I'?'am':(s==='you'||s==='we'||s==='they'?'are':'is');
   words.forEach(t=>{
     if(isSubjPron(t.en)){ if(!subj) subj=t.en; else obj.push(t.en); return; }
     if(MT_VERB_ZH.has(t.zh)){ if(!verb){ verb=t.en; } else obj.push(t.en); return; }
@@ -781,13 +772,13 @@ function mtBasic(zh, opts){
   const advWords=adv.filter(a=>a!=='not');
   const adjTxt=(advWords.length?advWords.join(' ')+' ':'')+adj.join(' ');
   if(quest&&!verb&&adj.length){ return {out:(subj==='he'||subj==='she'||subj==='it'?'Is':'Are')+' '+lcFirst(subj)+' '+adj.join(' ')+'?',note:'疑问句 be+形容词'}; }
-  if(!verb&&adj.length){ return {out:cap(subj)+' '+(neg?'not ':'')+beOf(subj)+' '+adjTxt+(obj.length?' '+obj.join(' and '):'')+'.',note:'无动词句 → be+形容词'}; }
-  if(!verb){ return {out:cap(subj)+(obj.length?' '+obj.join(' and '):'')+'.',note:'未识别到动词（名词短语/初稿）'}; }
-  const pastV=MT_PAST[verb]||verb; const is3=(subj==='he'||subj==='she'||subj==='it');
+  if(!verb&&adj.length){ return {out:cap(subj)+' '+(neg?'not ':'')+beOf(subj)+' '+adjTxt+(obj.length?' '+obj.join(' '):'')+'.',note:'无动词句 → be+形容词'}; }
+  if(!verb){ return {out:cap(subj)+(obj.length?' '+obj.join(' '):'')+'.',note:'未识别到动词（名词短语/初稿）'}; }
+  const pastV=MT_PAST[verb]||verb; const is3=(subj==='he'||subj==='she'||subj==='it')||(['I','you','we','they'].indexOf(subj)<0);
   const verbAdv=(advWords.length&&!has('得'))?advWords.join(' ')+' ':'';
   const adjTxt2=adj.length?(has('得')&&advWords.length?advWords.join(' ')+' ':'')+adj.join(' '):'';
   let objTxt='';
-  if(obj.length){ objTxt=((verb==='go'||verb==='come')?' to ':' ')+obj.join(' and '); }
+  if(obj.length){ objTxt=((verb==='go'||verb==='come')?' to ':' ')+obj.join(' '); }
   else if(adjTxt2){ objTxt=' '+adjTxt2; }
   if(verb==='be'){ return {out:cap(subj)+' '+(past?'was':beOf(subj))+(neg?' not':'')+' '+obj.join(' ').trim(),note:'系动词 be（初稿）'}; }
   if(quest){ return {out:(past?'Did':(is3?'Does':'Do'))+' '+lcFirst(subj)+' '+verbAdv+(past?pastV:verb)+objTxt+'?',note:'疑问句'}; }
@@ -795,7 +786,7 @@ function mtBasic(zh, opts){
   if(perf){ const hv=(subj==='I'||subj==='you'||subj==='we'||subj==='they')?'have':'has'; return {out:cap(subj)+' '+hv+' '+verbAdv+pastV+objTxt+'.',note:'现在完成时'}; }
   if(fut){ return {out:cap(subj)+' will '+verbAdv+verb+objTxt+'.',note:'将来时'}; }
   if(past){ return {out:cap(subj)+' '+verbAdv+pastV+objTxt+'.',note:'过去时'}; }
-  return {out:cap(subj)+' '+verbAdv+(is3?verb+'s':verb)+objTxt+'.',note:'一般现在时'};
+  return {out:cap(subj)+' '+verbAdv+(['should','can','may','must','will','shall','could','would','might'].indexOf(verb)>=0?verb:(is3?verb+'s':verb))+objTxt+'.',note:'一般现在时'};
 }
 const MT_PATTERNS = [
   {name:'“虽然…但是/但”', re:/^虽然(.+?)[，,](?:但是|但)?(.+)$/, fn:m=>{ const A=/了|过/.test(m[2])?mtBasic(m[1],{past:true}).out.replace(/\.$/,''):mtPhrase(m[1]); return {out:'Although '+lcClause(A)+', '+lcClause(mtPhrase(m[2]))+'.',note:'让步单连接（although 与 but 互斥）'}; }},
@@ -813,7 +804,7 @@ const MT_PATTERNS = [
   {name:'“去过+地点”', re:/^(.+?)?(我|他|她|我们|他们)(已经|都|就|早)?去(过|了)(.+)$/, fn:m=>{ const who=mtPhrase(m[2]); const hv=(who==='I'||who==='we'||who==='they')?'have':'has'; return {out:cap(who)+' '+hv+' been to '+lcFirst(mtPhrase(m[5]))+'.',note:'have/has been to'}; }},
   {name:'天气无主语句', re:/^(下雨|下雪|起风|打雷)(了)?$/, fn:m=>{ const ing={下雨:'raining',下雪:'snowing',起风:'windy',打雷:'thundering'}[m[1]]; return {out:(m[2]?'It rained.':'It is '+ing+'.'),note:'形式主语 It'}; }},
   {name:'“天冷了/热了”', re:/^天(冷|热)(了)?$/, fn:m=>({out:(m[2]?'It got '+m[1]+'.':'It is '+m[1]+'.'),note:'形式主语 It'})},
-  {name:'时间词开头', re:/^(昨天|今天|明天|去年|今年|明年|现在|刚才|早上|下午|晚上|近年来)[，,]?(.+)$/, fn:m=>{ const tw={昨天:'Yesterday',今天:'Today',明天:'Tomorrow',去年:'Last year',今年:'This year',明年:'Next year',现在:'Now',刚才:'Just now',早上:'In the morning',下午:'In the afternoon',晚上:'In the evening',近年来:'In recent years'}[m[1]]; const opts={}; if(/昨天|去年|刚才/.test(m[1])) opts.past=true; if(/明天|明年/.test(m[1])) opts.fut=true; return {out:tw+' '+mtBasic(m[2],opts).out,note:'时间副词前置+时态提示'}; }},
+  {name:'时间词开头', re:/^(昨天|今天|明天|去年|今年|明年|现在|刚才|早上|下午|晚上|近年来)[，,]?(.+)$/, fn:m=>{ const tw={昨天:'Yesterday',今天:'Today',明天:'Tomorrow',去年:'Last year',今年:'This year',明年:'Next year',现在:'Now',刚才:'Just now',早上:'In the morning',下午:'In the afternoon',晚上:'In the evening',近年来:'In recent years'}[m[1]]; const opts={}; if(/昨天|去年|刚才/.test(m[1])) opts.past=true; if(/明天|明年/.test(m[1])) opts.fut=true; return {out:tw+' '+lcClause(mtBasic(m[2],opts).out),note:'时间副词前置+时态提示'}; }},
   {name:'“请…”祈使句', re:/^请(.+)$/, fn:m=>({out:'Please '+lcFirst(mtBasic(m[1]).out),note:'祈使句'})}
 ];
 function ruleTranscreate(zh){
@@ -1148,22 +1139,58 @@ const ZH_VIVID = {
   '1':[['很','非常'],['很好','优秀'],['非常好','极为出色'],['很高兴','欣喜'],['开心','愉悦'],['重要','关键'],['大','巨大'],['小','微小'],['快','迅速'],['慢','缓慢'],['增加','增长'],['减少','下降'],['提高','提升'],['发展','推进'],['帮助','协助'],['喜欢','喜爱'],['努力','勤奋'],['困难','艰难'],['美丽','迷人'],['有趣','生动'],['很多','大量'],['越来越多','日益增多'],['关注','高度重视'],['需要','亟需'],['开始','着手'],['结束','圆满收官']],
   '2':[['非常','格外'],['欣喜','欣喜若狂'],['关键','至关重要'],['巨大','宏伟'],['迅速','飞快'],['增长','攀升'],['提升','显著增强'],['推进','纵深推进'],['协助','鼎力相助'],['勤奋','孜孜不倦'],['艰难','举步维艰'],['迷人','赏心悦目'],['生动','引人入胜'],['大量','海量'],['日益增多','与日俱增'],['高度重视','视为重中之重'],['亟需','迫在眉睫'],['着手','全面启动']]
 };
+function vividEnApply(text, tier){
+  if(tier==='0'||!tier) return {out:text, changes:[]};
+  let t=text; const changes=[];
+  (EN_VIVID[tier]||[]).forEach(p=>{
+    const re=new RegExp('\\b'+p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+'\\b','gi');
+    const before=t;
+    t=t.replace(re, function(m){ return (p[1].charAt(0).toUpperCase()+p[1].slice(1)===p[1])&&m&&m.charAt(0)===m.charAt(0).toUpperCase()?cap(p[1]):p[1]; });
+    if(t!==before) changes.push([p[0],p[1]]);
+  });
+  return {out:t, changes:changes};
+}
+function vividZhApply(text, tier){
+  if(tier==='0'||!tier) return {out:text, changes:[]};
+  let t=text; const changes=[];
+  (ZH_VIVID[tier]||[]).forEach(p=>{ if(t.indexOf(p[0])>=0){ t=t.split(p[0]).join(p[1]); changes.push([p[0],p[1]]); } });
+  return {out:t, changes:changes};
+}
 function applyVividEn(text, level){
   if(level==='0') return text;
-  let t=text;
-  const pairs=(EN_VIVID[level]||[]).concat(level==='2'?(EN_VIVID['1']||[]):[]);
-  pairs.forEach(p=>{
-    const re=new RegExp('\\b'+p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+'\\b','gi');
-    t=t.replace(re, function(m){ return p[1].charAt(0).toUpperCase()+p[1].slice(1)===p[1]&&m&&m.charAt(0)===m.charAt(0).toUpperCase()?cap(p[1]):p[1]; });
-  });
-  return t;
+  if(level==='2'){ const a=vividEnApply(text,'1'); return vividEnApply(a.out,'2').out; }
+  return vividEnApply(text, level).out;
 }
 function applyVividZh(text, level){
   if(level==='0') return text;
-  let t=text;
-  const pairs=(ZH_VIVID[level]||[]).concat(level==='2'?(ZH_VIVID['1']||[]):[]);
-  pairs.forEach(p=>{ t=t.split(p[0]).join(p[1]); });
-  return t;
+  if(level==='2'){ const a=vividZhApply(text,'1'); return vividZhApply(a.out,'2').out; }
+  return vividZhApply(text, level).out;
+}
+/* ================================================================
+ * ③b 高级句型结构升级引擎（v2：改结构，不只换词；离线规则）
+ * ================================================================ */
+const STRUCT_ADJ_NOUN={important:'importance',necessary:'necessity',essential:'importance',significant:'significance',useful:'use',valuable:'value',helpful:'help',harmful:'harm',dangerous:'danger',beneficial:'benefit',meaningful:'meaning'};
+const STRUCT_VPP={protect:'protected',preserve:'preserved',save:'saved',improve:'improved',develop:'developed',encourage:'encouraged',support:'supported',reduce:'reduced',solve:'solved',use:'used',make:'made',take:'taken',help:'helped',learn:'learned',study:'studied',read:'read',write:'written',change:'changed',act:'acted'};
+const STRUCT_RULES=[
+  {name:'名词化 · It is of + 名词',try:function(s){ const m=s.match(/^It is (?:very |really )?(important|necessary|essential|significant|useful|valuable) (to [A-Za-z].*)$/i); return m?('It is of great '+STRUCT_ADJ_NOUN[m[1].toLowerCase()]+' '+m[2]):null; }},
+  {name:'强调句 + 名词化',try:function(s){ const m=s.match(/^([A-Z][A-Za-z' ]{2,42}) (is|are) (?:very |really |extremely )?(important|necessary|essential|significant|useful|valuable|helpful|beneficial)\.?$/i); return m?('It is '+lcFirst(m[1])+' that '+m[2]+' of great '+STRUCT_ADJ_NOUN[m[3].toLowerCase()]):null; }},
+  {name:'被动语态升级',try:function(s){ const m=s.match(/^(?:We|People|They) (should|must|can) (protect|preserve|save|improve|develop|encourage|support|reduce|solve|use|make|take|help|learn|study|read|write) ([A-Za-z ].{1,60})\.?$/i); if(!m) return null; let obj=m[3].trim().replace(/^the\s+/i,'').replace(/[.。]\s*$/,''); return 'The '+lcFirst(obj)+' '+m[1].toLowerCase()+' be '+STRUCT_VPP[m[2].toLowerCase()]; }},
+  {name:'比较级表最高级',try:function(s){ const m=s.match(/^(.{2,50}?) is more (important|useful|valuable|beneficial|meaningful) than .{1,60}\.?$/i); return m?('Nothing is more '+m[2].toLowerCase()+' than '+lcFirst(m[1])):null; }},
+  {name:'非谓语 · Being + 形容词',try:function(s){ const m=s.match(/^Because (he|she|it|they|we|I) (was|were|is|are|am) (tired|busy|happy|excited|afraid|worried|confident|interested|eager|anxious|delighted|determined|proud|surprised) *, *(.+)\.?$/i); return m?('Being '+m[3].toLowerCase()+', '+lcClause(m[4])):null; }},
+  {name:'非谓语 · Having done',try:function(s){ const m=s.match(/^Because (he|she|they|we|I) (has|have|had) (already |just )?(finished|completed|done|learned|realized|decided|got|received|read|studied|worked) ([^,]{0,60}), (.+)\.?$/i); return m?('Having '+m[4].toLowerCase()+(m[5]&&m[5].trim()?' '+m[5].trim():'')+', '+lcClause(m[6])):null; }},
+  {name:'让步倒装 · Adj as S be',try:function(s){ const m=s.match(/^Although (he|she|it|they|we|I) (is|are|was|were) (tired|busy|difficult|hard|young|old|small|poor|cheap|expensive) *, *(.+)\.?$/i); return m?(cap(m[3].toLowerCase())+' as '+m[1].toLowerCase()+' '+m[2].toLowerCase()+', '+lcClause(m[4])):null; }},
+  {name:'目的状语 · so as to',try:function(s){ const m=s.match(/^(We (?:should|must|need to)|You (?:should|must)) (.+) so that (?:we|you|they|I) can (.+)\.?$/i); return m?(m[1]+' '+m[2]+' so as to '+m[4]):null; }},
+  {name:'虚拟语气 · It is high time',try:function(s){ const m=s.match(/^We should (take action|act|do something|protect the environment|protect our environment|change our habits|solve this problem|solve the problem) (?:now|right now)?\.?$/i); if(!m) return null; const map={'take action':'took action','act':'acted','do something':'did something','protect the environment':'protected the environment','protect our environment':'protected our environment','change our habits':'changed our habits','solve this problem':'solved this problem','solve the problem':'solved the problem'}; return 'It is high time we '+(map[m[1].toLowerCase()]||m[1]); }},
+  {name:'倒装 · Only + 部分倒装',try:function(s){ const m=s.match(/^Only (when|if|by|through) (.+?) *, *(we|you|they|one) (can|will|should) (.+)\.?$/i); return m?('Only '+m[1].toLowerCase()+' '+m[2]+' '+m[4].toLowerCase()+' '+m[3].toLowerCase()+' '+m[5]):null; }},
+  {name:'倒装 · So + adj 前置',try:function(s){ const m=s.match(/^(.{2,50}?) is so (important|useful|valuable|beneficial) that (.+)\.?$/i); return m?('So '+m[2].toLowerCase()+' is '+lcFirst(m[1])+' that '+lcClause(m[3])):null; }},
+  {name:'主语从句 · What we should do',try:function(s){ const m=s.match(/^(We should|We need to|We must) (protect|preserve|save|improve|develop|encourage|support|reduce|solve|learn|study|read|write|help|take|make) (.+)\.?$/i); return m?('What we should do is '+m[2].toLowerCase()+' '+lcFirst(m[3])):null; }},
+  {name:'虚拟语气 · If it were not for',try:function(s){ const m=s.match(/^Without (.+?) *, *(.+)\.?$/i); return m?('If it were not for '+lcFirst(m[1])+', '+lcClause(m[2])):null; }}
+];
+function structureUpgrade(en){
+  const out=[]; const seen={};
+  function add(label,text){ const t=(text||'').trim().replace(/\.\s*$/,'')+'.'; if(seen[t]) return; seen[t]=1; out.push({label:label,text:t}); }
+  STRUCT_RULES.forEach(function(r){ try{ const c=r.try(en); if(c) add(r.name,c); }catch(e){} });
+  return out.slice(0,4);
 }
 /* ================================================================
  * ④ 考点词汇库（2024-2026 高考 / 四六级 蒸馏）
@@ -1183,7 +1210,7 @@ const WORD_BANK = [
   {c:'pat',w:'As far as I am concerned, ...',p:'句型',zh:'就我而言…'},{c:'pat',w:'From my perspective, ...',p:'句型',zh:'在我看来…'},{c:'pat',w:'There is no denying that ...',p:'句型',zh:'不可否认…'},{c:'pat',w:'It is widely acknowledged that ...',p:'句型',zh:'人们普遍认为…'},{c:'pat',w:'It goes without saying that ...',p:'句型',zh:'不言而喻…'},{c:'pat',w:'As the saying goes, ...',p:'句型',zh:'俗话说…'},{c:'pat',w:'What matters most is that ...',p:'句型',zh:'最重要的是…'},{c:'pat',w:'It is high time that we took measures to ...',p:'句型',zh:'该是我们采取措施…的时候了'},{c:'pat',w:'Only in this way can we ...',p:'句型',zh:'只有这样我们才能…'},{c:'pat',w:'The reason why ... is that ...',p:'句型',zh:'…的原因是…'},{c:'pat',w:'There is no doubt that ...',p:'句型',zh:'毫无疑问…'},{c:'pat',w:'It is obvious that ...',p:'句型',zh:'显然…'},{c:'pat',w:'With the development of ..., ...',p:'句型',zh:'随着…的发展…'},{c:'pat',w:'In recent years, ... has become a hot topic.',p:'句型',zh:'近年来，…已成为热点话题。'},{c:'pat',w:'We should take effective measures to ...',p:'句型',zh:'我们应该采取有效措施…'},{c:'pat',w:'It is our responsibility to ...',p:'句型',zh:'…是我们的责任'},{c:'pat',w:'Thanks to ..., we ...',p:'句型',zh:'多亏了…，我们…'},{c:'pat',w:'What impresses me most is ...',p:'句型',zh:'最令我印象深刻的是…'},{c:'pat',w:'It is necessary for us to ...',p:'句型',zh:'我们有必要…'},{c:'pat',w:'I firmly believe that ...',p:'句型',zh:'我坚信…'},{c:'pat',w:'Not only ... but also ...',p:'句型',zh:'不但…而且…'},{c:'pat',w:'The more ..., the more ...',p:'句型',zh:'越…越…'},{c:'pat',w:'It is never too late to ...',p:'句型',zh:'做…永远不晚'},{c:'pat',w:'Where there is ..., there is ...',p:'句型',zh:'哪里有…，哪里就有…'}
 ];
 /* ================================================================
- * ⑦ v3.1：实时更新考点词库 + 词语衍生 + 考试语域
+ * ⑦ v3.0：实时更新考点词库 + 词语衍生 + 考试语域
  * ================================================================ */
 const GB_FALLBACK = {updated:'内置备用（未找到 考点词库数据.js）',notes:'把 考点词库数据.js 放在同目录，点击「🔄 重新加载」即可启用完整考点库。',enrich:[],extra:[],derives:[]};
 function gbData(){
@@ -1671,6 +1698,8 @@ const TS_LS=(typeof localStorage!=='undefined')?localStorage:{getItem:()=>null,s
 const TS_PROVIDERS={deepseek:{base:'https://api.deepseek.com',model:'deepseek-chat'},openai:{base:'https://api.openai.com/v1',model:'gpt-4o-mini'},custom:{base:'',model:''}};
 const LLM_SYS_CE='你是"转译"引擎（Transcreation Engine），把中文表达切换成英语使用者的世界观重新表述，绝不逐字翻译。输出必须是 JSON：{"semanticCore":"语义内核","switches":["切换决策"],"translations":["英文版本"],"selfCheck":[{"item":"①主语","pass":true,"note":""}]}。要求：主语凸显（无主语造 It/There）、时态锚定、连接词显性（although/so/which）、end-weight 语序、按语域选词（学术用名词化）、搭配地道（learn knowledge→acquire knowledge）。selfCheck 覆盖：主语/时态/连接词/语序/冠词/搭配/语域/观点先行/无双连接/无典型错误/完成时/形容词顺序/名词化/无翻译腔。';
 const LLM_SYS_EC='你是"英译中·中文思维转译器"。把英文句子切换成中文思维习惯重新表达（意合、话题优先、可省主语、无时态用"了/过/已经/正在/将"、名量词、被动转主动、定语从句"…的"前置、词性转换、长句拆短）。译文要像中国人写的，生动自然。只输出译文本身。';
+const LLM_SYS_ESSAY='你是中国大学英语考试写作专家。根据用户给出的作文提示（含题目与内容要求），写一篇考试作文：紧扣提示中的每一点要求、结构完整（开头引入、主体逐点展开、结尾总结）、语言地道自然、无中式英语、无语法错误，只输出作文正文（分段），不要标题、不要任何解释或格式标记。';
+const LLM_SYS_UPGRADE='你是英语写作句型升级专家。把用户给出的英文句子用**高级语法结构**改写（不是换同义词，而是改变句子结构），输出 2 个版本，每行格式「① 结构名：句子」「② 结构名：句子」。可选结构：非谓语/独立主格、定语从句、名词性从句、倒装句、强调句(It is…that)、虚拟语气、名词化(be of + n)、被动语态。保持原意、语言地道、无语法错误，只输出这两行。';
 function tsCfg(){
   return { base:document.getElementById('tsBase').value.trim()||'https://api.deepseek.com',
     model:document.getElementById('tsModel').value.trim()||'deepseek-chat',
@@ -1693,7 +1722,7 @@ async function tsLLMReq(cfg,messages,transport){
   return j.choices[0].message.content;
 }
 async function tsLLMChat(cfg,text,dir){
-  const sys=(dir==='ce'?LLM_SYS_CE:LLM_SYS_EC)+styleNote(styleVal());
+  const sys=(dir==='essay'?LLM_SYS_ESSAY:(dir==='upgrade'?LLM_SYS_UPGRADE:(dir==='ce'?LLM_SYS_CE:LLM_SYS_EC)))+styleNote(styleVal());
   const messages=[{role:'system',content:sys},{role:'user',content:text}];
   if(cfg.mode==='proxy') return tsLLMReq(cfg,messages,'proxy');
   if(cfg.mode==='direct'){ if(!cfg.key) throw new Error('未填写 API Key'); return tsLLMReq(cfg,messages,'direct'); }
@@ -1765,7 +1794,7 @@ function switchTab(name){
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.t)));
 /* ================================================================
- * ⑧ v3.1：抽背模式 + 联网更新 + 佳句工作台 + 作文合成器
+ * ⑧ v3.1：抽背模式 + 联网更新 + 佳句工作台；⑨ v3.2：作文生成器（考试模式）
  * ================================================================ */
 function gbFetchRemote(){
   const url=(document.getElementById('remoteUrl').value||'').trim();
@@ -1873,18 +1902,69 @@ function sentOptRun(){
   const isZh=/[\u4e00-\u9fa5]/.test(text);
   let en=text, pre='';
   if(isZh){ en=ruleTranscreate(text).translations[0]; pre='<p class="mut">已先进行 中→英 转译（初稿）。</p>'; }
-  const v1=applyStyleEn(applyVividEn(en,'1'),style);
-  const v2=applyStyleEn(applyVividEn(en,'2'),style);
+  const r1=vividEnApply(en,'1');
+  const v1=applyStyleEn(r1.out,style);
+  const structs=structureUpgrade(v1);
+  const r2=vividEnApply(r1.out,'2');
+  const wordV2=applyStyleEn(r2.out,style);
+  const v2=structs.length?structs[0].text:wordV2;
   const hits=runDetection(v1);
   const tpls=GOLDEN_SENTENCES.filter(function(s){return s.func===func;}).slice(0,2);
+  let upTxt='';
+  if(structs.length){
+    upTxt='<div class="mut" style="margin-top:4px">🔝 v2 采用<b>结构升级</b>：'+esc(structs[0].label)+'（改变句式，而非换词）。'+(structs.length>1?' 下方还有 '+(structs.length-1)+' 种高级句式可选。':'')+'</div>';
+  } else if(r2.changes.length){
+    upTxt='<div class="mut" style="margin-top:4px">🔝 本条暂未匹配到可安全改写的高级句式，v2 为进阶换词：'+r2.changes.map(function(c){return esc(c[0])+' → '+esc(c[1]);}).join('；')+'。可点「✨ LLM 高级句型」或用下方「可套用句型」改结构。</div>';
+  } else {
+    upTxt='<div class="mut" style="margin-top:4px">🔝 本条暂未匹配到可安全改写的高级句式（v2 与 v1 相同）；可点「✨ LLM 高级句型」或用下方「可套用句型」改结构。</div>';
+  }
   let html=pre
-    +'<div class="ex"><div class="note">v1（自然+考试语域优化）</div><div class="en">'+esc(v1)+'</div></div>'
-    +'<div class="ex"><div class="note">v2（高分替换升级）</div><div class="en">'+esc(v2)+'</div></div>'
-    +'<div class="mut">🔍 机器检测：'+(hits.length?hits.map(function(h){return '['+h.sev+']'+h.name;}).join('；'):'✓ 未发现明显问题')+'</div>';
+    +'<div class="ex"><div class="note">v1 · 自然档（地道 + 考试语域）</div><div class="en">'+esc(v1)+'</div></div>'
+    +'<div class="ex"><div class="note">v2 · 高分档（'+(structs.length?'结构升级：'+esc(structs[0].label):'进阶替换')+'）</div><div class="en">'+esc(v2)+'</div></div>'
+    +upTxt;
+  if(structs.length>1){
+    html+='<div class="mut" style="margin-top:6px">更多高级句式：</div>';
+    structs.slice(1).forEach(function(s,i){
+      html+='<div class="ex"><div class="note">'+esc(s.label)+'</div><div class="en">'+esc(s.text)+'</div><button class="btn ghost" onclick="sentAddStruct('+(i+1)+')">➕ 加入句库</button><button class="btn ghost" onclick="copyText(\''+esc(s.text).replace(/'/g,"\\'")+'\')">📋 复制</button></div>';
+    });
+  }
+  html+='<div class="mut">🔍 机器检测：'+(hits.length?hits.map(function(h){return '['+h.sev+']'+h.name;}).join('；'):'✓ 未发现明显问题')+'</div>';
   if(tpls.length) html+='<div class="mut" style="margin-top:6px">可套用句型（'+func+'）：'+tpls.map(function(t){return esc(t.en.replace(/\{topic\}/g,'…'));}).join(' ｜ ')+'</div>';
-  html+='<div style="margin-top:8px"><button class="btn" onclick="sentAdd(1)">➕ 将 v1 加入句库</button><button class="btn ghost" onclick="sentAdd(2)">➕ 将 v2 加入句库</button></div>';
-  window._sent={v1:v1,v2:v2,func:func,topic:topic};
+  html+='<div style="margin-top:8px"><button class="btn" onclick="sentAdd(1)">➕ 将 v1 加入句库</button><button class="btn" onclick="sentAdd(2)">➕ 将 v2 加入句库</button><button class="btn ghost" onclick="sentLLMUpgrade()">✨ LLM 高级句型</button></div>';
+  window._sent={v1:v1,v2:v2,func:func,topic:topic,en:en,structs:structs,style:style};
   box.innerHTML=html;
+}
+function sentAddStruct(i){
+  const s=window._sent;
+  if(!s||!s.structs||!s.structs[i]){ alert('请先优化句子'); return; }
+  const en=s.structs[i].text;
+  const mine=JSON.parse(TS_LS.getItem('bank_my')||'[]');
+  mine.push({en:en,zh:'',func:s.func,topic:s.topic,type:s.style||'cet4',builtin:false,note:s.structs[i].label});
+  TS_LS.setItem('bank_my',JSON.stringify(mine));
+  bankRender();
+  alert('✅ 已把「'+s.structs[i].label+'」句式加入佳句库');
+}
+function copyText(t){ 
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){alert('已复制 ✓');}); }
+  else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); alert('已复制 ✓'); }
+}
+async function sentLLMUpgrade(){
+  const s=window._sent;
+  const box=document.getElementById('sentOptRes');
+  if(!s){ alert('请先优化句子'); return; }
+  const cfg=tsCfg();
+  if(!cfg.key&&cfg.mode!=='proxy'){ alert('规则引擎已给出结构升级；用 LLM 高级句型需先在「⑤ 方法 & AI」里配置 API Key（或用本地代理）。'); return; }
+  const tip=document.createElement('div');
+  tip.innerHTML='<div class="mut" style="margin-top:8px">⏳ LLM 高级句型改写中…</div>';
+  box.appendChild(tip);
+  try{
+    const out=await tsLLMChat(cfg, s.en, 'upgrade');
+    const div=document.createElement('div');
+    div.innerHTML='<div class="ex" style="border-color:var(--ok)"><div class="note">✨ LLM 高级句型（可复制/手动入库）</div><div class="en" style="white-space:pre-line">'+esc(out.trim())+'</div><button class="btn ghost" onclick="copyText(\''+esc(out.trim()).replace(/'/g,"\\'")+'\')">📋 复制</button></div>';
+    tip.replaceWith(div);
+  }catch(e){
+    tip.innerHTML='<div class="mut" style="margin-top:8px">❌ LLM 失败：'+esc(e&&e.message?e.message:e)+'（可改用下方规则版高级句式）</div>';
+  }
 }
 function sentAdd(ver){
   const s=window._sent;
@@ -1961,36 +2041,191 @@ function bankImport(input){
   };
   rd.readAsText(f);
 }
-/* ---- 作文合成器 ---- */
+/* ---- ⑨ v3.2 作文生成器（考试模式：中文提示 → 英文作文） ---- */
+const ESSAY_SPECS={
+  gk:{min:100,max:120,style:'cet4',label:'高考'},
+  cet4:{min:120,max:150,style:'cet4',label:'四级'},
+  zjb:{min:150,max:180,style:'zjb',label:'专升本'}
+};
 const TOPIC_EN={环保:'environmental protection',科技:'science and technology',教育:'education',健康:'health',文化:'traditional culture',励志:'hard work',学习:'reading',社会:'social development',通用:'this issue'};
-function essayCompose(){
-  const topic=document.getElementById('essayTopic').value;
-  const ten=TOPIC_EN[topic]||'this issue';
-  const bank=bankAll();
-  const used={};
-  function pick(f){
-    const cands=bank.filter(function(s){return s.func===f&&(s.topic===topic||s.topic==='通用')&&!used[s.en];});
-    if(cands.length){ used[cands[0].en]=1; return cands[0]; }
-    return null;
+const ESSAY_TOPIC_ZH={环保:'环境保护',科技:'科技',教育:'教育',健康:'健康的生活方式',文化:'传统文化',励志:'梦想',学习:'知识',社会:'社会',通用:'这个问题'};
+const ESSAY_TOPIC_DETECT=[
+  {re:/环保|环境|污染|绿色|气候|低碳|垃圾分类|节能/,topic:'环保'},
+  {re:/科技|人工智能|互联网|网络|手机|电脑|数字化|在线|智能|网购|社交媒体/,topic:'科技'},
+  {re:/教育|学习|读书|阅读|大学|考试|课程|知识|培训/,topic:'教育'},
+  {re:/健康|运动|锻炼|体育|饮食|睡眠|健身/,topic:'健康'},
+  {re:/文化|传统|节日|汉字|国粹|传承|文化遗产/,topic:'文化'},
+  {re:/努力|坚持|奋斗|梦想|成功|自律|自信|毅力/,topic:'励志'},
+  {re:/社会|城市|农村|老龄化|诚信|道德|公益|志愿者/,topic:'社会'},
+  {re:/英语|外语|翻译/,topic:'学习'}
+];
+const ESSAY_OBJ_MAP=[
+  {re:/手机/,zh:'手机',en:'mobile phones'},
+  {re:/人工智能/,zh:'人工智能',en:'artificial intelligence'},
+  {re:/互联网|网络|上网/,zh:'互联网',en:'the Internet'},
+  {re:/阅读|读书/,zh:'阅读习惯',en:'reading'},
+  {re:/锻炼|运动|健身/,zh:'体育锻炼',en:'physical exercise'},
+  {re:/传统文化|传统节日/,zh:'传统文化',en:'traditional culture'},
+  {re:/网购|网上购物/,zh:'网购',en:'online shopping'},
+  {re:/垃圾分类/,zh:'垃圾分类',en:'waste sorting'},
+  {re:/低碳/,zh:'低碳生活',en:'a low-carbon lifestyle'},
+  {re:/志愿者|志愿服务/,zh:'志愿服务',en:'volunteer service'}
+];
+function essayParsePrompt(text){
+  const t=String(text||'').replace(/\r/g,'');
+  const info={titleEn:'',outline:[],points:[],topic:'通用',objEn:'this issue',objZh:'这个问题',autoOutline:false};
+  let m=t.match(/["“”]([A-Za-z][A-Za-z ,\-'’]{2,60})["“”]/);
+  if(!m) m=t.match(/(?:on the topic of|题目|题为|以)\s*[“"]?([A-Za-z][A-Za-z ,\-'’]{2,60})/);
+  if(m) info.titleEn=m[1].trim();
+  for(const r of ESSAY_TOPIC_DETECT){ if(r.re.test(t)){ info.topic=r.topic; break; } }
+  for(const r of ESSAY_OBJ_MAP){ if(r.re.test(t)){ info.objZh=r.zh; info.objEn=r.en; break; } }
+  if(info.objEn==='this issue'){ info.objEn=TOPIC_EN[info.topic]||'this issue'; info.objZh=ESSAY_TOPIC_ZH[info.topic]||'这个问题'; }
+  const numRe=/(?:^|\n)\s*[（(]?[0-9一二三四五六七八九十]{1,3}[）)．.、:：]\s*([^\n]{2,80})/g;
+  while((m=numRe.exec(t))) info.outline.push(m[1].trim());
+  if(!info.outline.length){
+    const lines=t.split(/\n+/).map(s=>s.trim()).filter(s=>/[\u4e00-\u9fa5]/.test(s)&&s.length>3&&s.length<60);
+    info.outline=lines.slice(0,3);
   }
-  function fill(s){ return s?s.en.replace(/\{topic\}/g,ten):''; }
-  const open=pick('开头'), moto=pick('名言'), p1=pick('论证'), p2=pick('论证'), ex=pick('例证'), con=pick('结尾');
-  const parts=[];
-  parts.push(fill(open)||'In recent years, '+ten+' has become a hot topic among the public.');
-  if(moto) parts.push(moto.en);
-  parts.push('In my view, '+ten+' is of great importance to us all.');
-  parts.push('There are several reasons for this. '+fill(p1||{en:'First and foremost, it benefits us in many ways.'}));
-  parts.push(p2?p2.en.replace(/\{topic\}/g,ten):'Moreover, it also helps us develop good habits in our daily life.');
-  parts.push(fill(ex)||'A good case in point is that many people have benefited a lot from it.');
-  parts.push(fill(con)||'To sum up, we should attach great importance to '+ten+' and take action right now.');
-  const out=parts.join(' ');
-  document.getElementById('essayOut').value=out;
-  const wc=out.split(/\s+/).filter(Boolean).length;
-  document.getElementById('essayMsg').innerHTML='✅ 已合成（'+wc+' 词）· 结构：开头 → 名言 → 观点 → 论证×2 → 例证 → 结尾；可手动修改后再「机器纠错」/「复制」。';
+  if(!info.outline.length){ info.autoOutline=true; info.outline=['关于'+info.objZh+'的现象','我的看法','结论']; }
+  const CLASS=[
+    {func:'phen',re:/现象|现状|背景|情况|趋势|越来越|普遍|兴起/},
+    {func:'cause',re:/原因|为什么|因素/},
+    {func:'benefit',re:/意义|好处|重要性|作用|价值|优势|优点/},
+    {func:'harm',re:/危害|问题|弊端|坏处|挑战|风险|缺点/},
+    {func:'measure',re:/措施|建议|做法|如何|方法|途径|怎么办|应该|怎样/},
+    {func:'conclusion',re:/结论|总结|展望|号召|呼吁/},
+    {func:'view',re:/看法|观点|态度|认识/}
+  ];
+  info.points=info.outline.map(function(p){
+    for(const c of CLASS){ if(c.re.test(p)) return {zh:p,func:c.func}; }
+    return {zh:p,func:'general'};
+  });
+  return info;
+}
+const ESSAY_ZH={
+  phen:['近年来，{t}在我们的生活中越来越重要。','{t}在我们的生活中越来越常见。'],
+  cause:['{t}会带来很多好处。','我认为，{t}很有用。'],
+  benefit:['{t}会带来很多好处。','我认为，{t}很有用。','{t}在我们的生活中非常重要。'],
+  harm:['{t}也会带来一些问题。','我认为，{t}也有一些问题。'],
+  view:['我认为，我们应该正确看待{t}。','我支持{t}。'],
+  measure:['我们应该采取一些有效的措施。','我们应该从自己做起。','我们应该合理安排时间。'],
+  conclusion:['{t}很重要。','我认为，我们应该重视{t}。'],
+  general:['{t}值得讨论。','{t}在我们的生活中非常重要。']
+};
+const ESSAY_EXTRAS=[
+  'In my opinion, this is a question worth thinking about.',
+  'We should take action right now instead of just talking.',
+  'As the saying goes, actions speak louder than words.',
+  'Only when we work together can we make a real difference.',
+  'This is exactly what we need to pay attention to today.',
+  'I believe that our future will be better if we work together.',
+  'Every one of us can play a part in it.',
+  'It is never too late to make a change.'
+];
+const ESSAY_FUNC_NAME={phen:'现象',cause:'原因',benefit:'意义',harm:'问题',view:'看法',measure:'措施',conclusion:'总结',general:'展开'};
+function essayTranslateZh(sent,lvl){
+  const r=ruleTranscreate(sent);
+  return applyVividEn(r.translations[0]||'',lvl);
+}
+function essayComposeRules(info,spec,lvl){
+  spec=spec||ESSAY_SPECS.cet4;
+  lvl=lvl||'1';
+  const usedTpl={};
+  function expand(func){
+    const pool=ESSAY_ZH[func]||ESSAY_ZH.general;
+    const cands=pool.filter(function(s){return !usedTpl[s];});
+    const src=cands.length?cands:pool;
+    const s=src[Math.floor(Math.random()*src.length)];
+    usedTpl[s]=1;
+    return s.replace(/\{t\}/g,info.objZh);
+  }
+  const bank=bankAll(); const used={};
+  function pickBank(func,chance){
+    if(Math.random()>chance) return null;
+    const cands=bank.filter(function(s){return s.func===func&&(s.topic===info.topic||s.topic==='通用')&&!used[s.en];});
+    if(!cands.length) return null;
+    const s=cands[Math.floor(Math.random()*cands.length)];
+    used[s.en]=1;
+    return s.en.replace(/\{topic\}/g,info.objEn);
+  }
+  const paras=[]; const struct=[];
+  const points=info.points.length?info.points:[{func:'phen'}];
+  const p0=points[0];
+  const intro=[];
+  intro.push(pickBank('开头',0.8)||('Nowadays, there is a growing concern over the issue of '+info.objEn+'.'));
+  intro.push(essayTranslateZh(expand(p0.func),lvl));
+  intro.push(essayTranslateZh(expand(p0.func),lvl));
+  if(Math.random()<0.3){ const moto=pickBank('名言',1); if(moto) intro.push(moto); }
+  paras.push(intro.filter(Boolean).join(' '));
+  struct.push('开头（'+ESSAY_FUNC_NAME[p0.func]+'）');
+  for(let i=1;i<points.length;i++){
+    const f=points[i].func;
+    const body=[];
+    const gs=pickBank('论证',0.5);
+    if(gs) body.push(gs);
+    body.push(essayTranslateZh(expand(f),lvl));
+    body.push(essayTranslateZh(expand(f),lvl));
+    paras.push(body.filter(Boolean).join(' '));
+    struct.push(f==='conclusion'?'结尾（总结）':'主体（'+ESSAY_FUNC_NAME[f]+'）');
+  }
+  if(!(points[points.length-1]&&points[points.length-1].func==='conclusion')){
+    const con=[];
+    const gs=pickBank('结尾',0.6); if(gs) con.push(gs);
+    con.push(essayTranslateZh(expand('conclusion'),lvl));
+    paras.push(con.filter(Boolean).join(' '));
+    struct.push('结尾（总结）');
+  }
+  let text=paras.join('\n\n');
+  let wc=text.split(/\s+/).filter(Boolean).length;
+  let ei=0;
+  const insertIdx=paras.length>2?paras.length-2:paras.length-1;
+  while(wc<spec.min&&ei<ESSAY_EXTRAS.length){
+    const ex=ESSAY_EXTRAS[ei++];
+    if(text.indexOf(ex)>=0) continue;
+    paras[insertIdx]+=(' '+ex);
+    text=paras.join('\n\n');
+    wc=text.split(/\s+/).filter(Boolean).length;
+  }
+  if(wc>spec.max){ text=text.split(/\s+/).slice(0,spec.max).join(' '); wc=text.split(/\s+/).filter(Boolean).length; }
+  text=applyStyleEn(text,spec.style);
+  return {text:text,wc:wc,structure:struct.join(' → ')};
+}
+async function essayGen(force){
+  const prompt=document.getElementById('essayPrompt').value.trim();
+  const box=document.getElementById('essayMsg');
+  if(!prompt){ alert('请先粘贴中文作文提示（题目 + 内容要求/提纲）。'); return; }
+  const type=document.getElementById('essayType').value;
+  const spec=ESSAY_SPECS[type];
+  const info=essayParsePrompt(prompt);
+  const engine=document.getElementById('tsEngine').value;
+  const cfg=tsCfg();
+  const canLLM=!!(cfg.key)||cfg.mode==='proxy';
+  const useLLM=(engine==='llm'&&canLLM)||(engine==='auto'&&canLLM);
+  box.innerHTML='⏳ 生成中…（'+(useLLM?'LLM 模式':'规则引擎 · 无 Key')+'）';
+  if(useLLM){
+    try{
+      const user='考试类型：'+spec.label+'（要求 '+spec.min+'-'+spec.max+' 词）。\n中文作文提示如下：\n'+prompt;
+      const en=(await tsLLMChat(cfg,user,'essay')).trim();
+      document.getElementById('essayOut').value=en;
+      const wc=en.split(/\s+/).filter(Boolean).length;
+      box.innerHTML='✅ LLM 成文（'+wc+' 词 / 目标 '+spec.min+'-'+spec.max+'）· 可手动修改后再「机器纠错」/「复制」。';
+      return;
+    }catch(e){
+      box.innerHTML='⚠️ LLM 失败（'+esc(e&&e.message?e.message:e)+'），已自动改用内置规则引擎成文。<br>';
+    }
+  }
+  const out=essayComposeRules(info,spec,vividLevel());
+  document.getElementById('essayOut').value=out.text;
+  const hits=runDetection(out.text);
+  box.innerHTML+='✅ 已生成（'+out.wc+' 词 / 目标 '+spec.min+'-'+spec.max+'）· 规则引擎初稿（无 Key）'
+    +'<br>📌 识别：'+(info.titleEn?'题目「'+esc(info.titleEn)+'」 · ':'')+'话题「'+info.topic+'」 · 提纲 '+info.points.length+' 点'+(info.autoOutline?'（未识别到提纲，按 现象→看法→结论 生成）':'')
+    +'<br>🧩 结构：'+out.structure
+    +(hits.length?'<br>🔍 机器检测：'+hits.slice(0,4).map(function(h){return '['+h.sev+']'+h.name;}).join('；')+(hits.length>4?' 等 '+hits.length+' 处':'')+'（点「机器纠错」看详情）':'<br>🔍 机器检测：✓ 未发现明显负迁移问题')
+    +'<br><span class="mut">可手动修改正文；「🔄 换一版」换一种写法；配置 API Key 后自动升级 LLM 成文。</span>';
 }
 function essayCheck(){
   const t=document.getElementById('essayOut').value;
-  if(!t){ alert('请先合成作文'); return; }
+  if(!t){ alert('请先生成作文'); return; }
   const hits=runDetection(t);
   const msg=document.getElementById('essayMsg');
   msg.innerHTML=(hits.length?'🔍 检测到 '+hits.length+' 处建议：'+hits.map(function(h){return '['+h.sev+']'+h.name;}).join('；'):'🔍 ✓ 未发现明显负迁移问题');
@@ -2000,7 +2235,7 @@ function essayCheck(){
 }
 function copyEssay(){
   const t=document.getElementById('essayOut').value;
-  if(!t){ alert('请先合成作文'); return; }
+  if(!t){ alert('请先生成作文'); return; }
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){alert('已复制全文 ✓');}); }
   else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); alert('已复制全文 ✓'); }
 }
@@ -2011,10 +2246,9 @@ gbMeta();
 dvMyList();
 bankRender();
 gbAutoUpdate();
-if(typeof window!=='undefined') window.__TS={WORD_BANK:WORD_BANK, EXAM_SENTENCES:EXAM_SENTENCES, EC_PROVERBS:EC_PROVERBS, gbData:gbData, spellSuggest:spellSuggest, applyStyleEn:applyStyleEn, applyStyleZh:applyStyleZh, lev:lev, GOLDEN_SENTENCES:GOLDEN_SENTENCES, bankAll:bankAll, essayCompose:essayCompose, quizPool:quizPool, sentOptRun:sentOptRun};
-</script>
-<script>
-/* ============ v3.1 PWA：安装到桌面 + 离线缓存 ============ */
+if(typeof window!=='undefined') window.__TS={WORD_BANK:WORD_BANK, EXAM_SENTENCES:EXAM_SENTENCES, EC_PROVERBS:EC_PROVERBS, gbData:gbData, spellSuggest:spellSuggest, applyStyleEn:applyStyleEn, applyStyleZh:applyStyleZh, lev:lev, GOLDEN_SENTENCES:GOLDEN_SENTENCES, bankAll:bankAll, essayParsePrompt:essayParsePrompt, essayComposeRules:essayComposeRules, essayGen:essayGen, ESSAY_SPECS:ESSAY_SPECS, vividEnApply:vividEnApply, vividZhApply:vividZhApply, structureUpgrade:structureUpgrade, quizPool:quizPool, sentOptRun:sentOptRun};
+
+/* ============ v3.2 PWA：安装到桌面 + 离线缓存 ============ */
 (function(){
   var isHttp = location.protocol.indexOf('http') === 0;
   if(!isHttp){
@@ -2040,5 +2274,6 @@ if(typeof window!=='undefined') window.__TS={WORD_BANK:WORD_BANK, EXAM_SENTENCES
   window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; });
   if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){ btn.style.display = 'none'; }
 })();
-</script></body>
+</script>
+</body>
 </html>
